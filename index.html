@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team Availability Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        .user-card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .available {
+            color: green;
+            font-weight: bold;
+        }
+
+        .not-available {
+            color: red;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Team Availability Tracker</h1>
+
+    {% for user in users %}
+    <div class="user-card">
+
+        <h3>{{ user[1] }}</h3>
+
+        {% if user[2] == 1 %}
+            <p class="available">Available</p>
+        {% else %}
+            <p class="not-available">Not Available</p>
+        {% endif %}
+
+        <a href="/toggle/{{ user[0] }}">
+            <button>Toggle Availability</button>
+        </a>
+
+    </div>
+    {% endfor %}
+
+</body>
+</html>
